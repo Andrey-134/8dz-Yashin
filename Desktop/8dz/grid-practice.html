@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Practice - Дашборд | Лабораторная работа №8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        /* Grid Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 200px 1fr 300px;
+            grid-template-rows: 80px 1fr 200px 200px 60px;
+            grid-template-areas:
+                "header header header"
+                "sidebar main widget1"
+                "sidebar main widget2"
+                "sidebar main ."
+                "footer footer footer";
+            gap: 15px;
+            min-height: 600px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Общие стили для всех элементов */
+        .dashboard > * {
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Header */
+        .header {
+            grid-area: header;
+            background-color: #333;
+            color: white;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #f0f0f0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+        
+        .sidebar nav {
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            width: 100%;
+        }
+        
+        .sidebar li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            width: 100%;
+        }
+        
+        /* Main Content */
+        .main {
+            grid-area: main;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+        
+        .main h3 {
+            margin-bottom: 15px;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .main p {
+            text-align: left;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        /* Widget 1 */
+        .widget1 {
+            grid-area: widget1;
+            background-color: #2196f3;
+            color: white;
+            height: 200px;
+            flex-direction: column;
+        }
+        
+        /* Widget 2 */
+        .widget2 {
+            grid-area: widget2;
+            background-color: #4caf50;
+            color: white;
+            height: 200px;
+            flex-direction: column;
+        }
+        
+        /* Footer */
+        .footer {
+            grid-area: footer;
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+        }
+        
+        /* Информация о Grid */
+        .grid-info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .grid-info h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid #2196f3;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        code {
+            color: #2196f3;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 200px 1fr;
+                grid-template-rows: 80px auto auto auto 60px;
+                grid-template-areas:
+                    "header header"
+                    "sidebar main"
+                    "sidebar widget1"
+                    "sidebar widget2"
+                    "footer footer";
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                grid-template-rows: 80px auto auto auto auto auto 60px;
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main"
+                    "widget1"
+                    "widget2"
+                    "footer";
+                min-height: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Grid Practice - Дашборд</h1>
+    
+    <!-- Grid Dashboard -->
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            Header - на всю ширину (80px высота)
+        </header>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            Sidebar - левая колонка (200px ширина)
+            <nav>
+                <ul>
+                    <li>Меню 1</li>
+                    <li>Меню 2</li>
+                    <li>Меню 3</li>
+                    <li>Меню 4</li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main">
+            <h3>Main Content</h3>
+            <p>Основная область занимает всё оставшееся пространство между Sidebar и Widget-ами. Здесь может быть размещен основной контент страницы.</p>
+            <p>Высота адаптируется под содержимое, ширина занимает доступное пространство.</p>
+        </main>
+        
+        <!-- Widget 1 -->
+        <div class="widget1">
+            <div>Widget 1</div>
+            <div style="font-size: 14px; margin-top: 10px;">300px × 200px</div>
+            <div style="font-size: 14px; margin-top: 5px;">Правая колонка верхняя</div>
+        </div>
+        
+        <!-- Widget 2 -->
+        <div class="widget2">
+            <div>Widget 2</div>
+            <div style="font-size: 14px; margin-top: 10px;">300px × 200px</div>
+            <div style="font-size: 14px; margin-top: 5px;">Правая колонка нижняя</div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            Footer - на всю ширину (60px высота)
+        </footer>
+    </div>
+    
+    <!-- Информация о Grid структуре -->
+    <div class="grid-info">
+        <h3>Структура Grid-макета:</h3>
+        <pre><code>.dashboard {
+    display: grid;
+    grid-template-columns: 200px 1fr 300px;
+    grid-template-rows: 80px 1fr 200px 200px 60px;
+    grid-template-areas:
+        "header  header  header"
+        "sidebar main    widget1"
+        "sidebar main    widget2"
+        "sidebar main    ."
+        "footer  footer  footer";
+    gap: 15px;
+    min-height: 600px;
+}</code></pre>
+        
+        <p style="margin-top: 15px; font-size: 16px;">
+            <strong>Объяснение:</strong><br>
+            1. <strong>grid-template-columns: 200px 1fr 300px</strong> - 3 колонки: Sidebar (200px), Main (1fr - всё оставшееся пространство), Widgets (300px)<br>
+            2. <strong>grid-template-rows</strong> - 5 строк: Header (80px), Main (1fr), Widget1 (200px), Widget2 (200px), Footer (60px)<br>
+            3. <strong>grid-template-areas</strong> - именованные области для размещения элементов<br>
+            4. <strong>gap: 15px</strong> - отступы между элементами<br>
+            5. <strong>min-height: 600px</strong> - минимальная высота контейнера
+        </p>
+    </div>
+    
+    <!-- Информация о выполнении задания -->
+    <div style="margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 8px; border-left: 4px solid #4caf50;">
+        <h3 style="color: #2e7d32;">Выполненные требования:</h3>
+        <ul style="margin-top: 10px; font-size: 16px;">
+            <li>✓ Header — на всю ширину</li>
+            <li>✓ Sidebar — левая колонка (200px)</li>
+            <li>✓ Main content — основная область (занимает оставшееся пространство)</li>
+            <li>✓ Widget 1 — правая колонка верхняя (300px ширина, 200px высота)</li>
+            <li>✓ Widget 2 — правая колонка нижняя (300px ширина, 200px высота)</li>
+            <li>✓ Footer — на всю ширину</li>
+            <li>✓ Использован grid-template-areas</li>
+            <li>✓ Высота header: 80px, footer: 60px</li>
+            <li>✓ Общая высота: минимум 600px</li>
+            <li>✓ Добавлен gap: 15px</li>
+        </ul>
+    </div>
+</body>
+</html>
